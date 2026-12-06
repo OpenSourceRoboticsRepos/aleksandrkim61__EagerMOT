@@ -73,7 +73,8 @@ Total instances 2D only  : 119 -> 6.47%
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/ICRA/2021/repos/aleksandrkim61__EagerMOT
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/aleksandrkim61__EagerMOT.git
+cd aleksandrkim61__EagerMOT
 docker build --progress=plain -t osrr/aleksandrkim61__eagermot:demo .
 mkdir -p $HOME/eagermot_storage
 docker run --rm --name osrr_eagermot --user $(id -u):$(id -g) -e HOME=/tmp \
