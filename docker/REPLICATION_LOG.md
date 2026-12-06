@@ -4,23 +4,23 @@ year: 2021
 repo: aleksandrkim61__EagerMOT
 url: https://github.com/aleksandrkim61/EagerMOT
 commit: 2792a76
-paper: EagerMOT: 3D Multi-Object Tracking via Sensor Fusion
+paper: "EagerMOT: 3D Multi-Object Tracking via Sensor Fusion"
 languages: Python
 ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/fetch_data.sh, docker/run_kitti.py, docker/eval_kitti.py, docker/run_demo.sh
 base_image: python:3.7-slim-bookworm
-gpu_required: no
+gpu_required: "no"
 data: downloaded KITTI tracking calib+labels and left images of 5 val sequences (0006,0010,0014,0016,0018; ~1 GB via HTTP range requests), released PointGNN 3D dets + ego-motion (authors' Drive), MOTSFusion RRC and TrackR-CNN 2D dets; ~1.5 GB total
 demo: EagerMOT (KITTI_BEST_PARAMS, PointGNN 3D + RRC/TrackR-CNN 2D) tracks 5 KITTI val sequences (1218 frames); TrackEval HOTA/CLEAR on the 2D-projected tracks
 run_command: docker build --progress=plain -t osrr/aleksandrkim61__eagermot:demo . && docker run --rm --name osrr_eagermot --user $(id -u):$(id -g) -e HOME=/tmp -v $HOME/eagermot_storage:/storage osrr/aleksandrkim61__eagermot:demo
 result: success
-result_detail: 5 KITTI val seqs (1218 frames) tracked at ~256 fps (fusion+tracking, CPU); TrackEval Kitti2DBox: car HOTA 82.92 / MOTA 94.28 / IDSW 5, pedestrian HOTA 52.00 / MOTA 64.64; identical on rerun
+result_detail: "5 KITTI val seqs (1218 frames) tracked at ~256 fps (fusion+tracking, CPU); TrackEval Kitti2DBox: car HOTA 82.92 / MOTA 94.28 / IDSW 5, pedestrian HOTA 52.00 / MOTA 64.64; identical on rerun"
 fixes: configs/local_variables.py replaced at runtime by an injected module (SPLIT 'mini_val' is invalid for KITTI, paths point to authors' cluster); missing deps ujson/matplotlib/imageio/open3d/scikit-learn added; nuscenes-devkit and open3d installed --no-deps (pycocotools 2.0.2 no longer builds); adapt_kitti_motsfusion_input.py lacks imports, adaptation done in docker/run_kitti.py; bullseye security mirror 404s -> bookworm base; only needed image sequences fetched from the 15 GB KITTI zip with remotezip
 image_size: 2.1 GB
 build_minutes: 4
 work_minutes: 50
-date: 2026-12-04
+date: "2026-12-04"
 ---
 
 ## Summary
