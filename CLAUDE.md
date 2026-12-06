@@ -59,3 +59,10 @@ docker run --rm --name osrr_eagermot --user $(id -u):$(id -g) -e HOME=/tmp \
 - `eval_kitti.py` scores the 2D-projected tracks with TrackEval `Kitti2DBox` (HOTA/CLEAR/IDF1);
   `run_demo.sh` prints `[demo] RESULT: PASS` if car HOTA >= `DEMO_MIN_HOTA_CAR` (60).
 - CPU only; no GPU path exists or is needed.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/aleksandrkim61__eagermot:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/aleksandrkim61__eagermot:demo osrr/aleksandrkim61__eagermot:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
